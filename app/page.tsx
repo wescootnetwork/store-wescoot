@@ -91,17 +91,13 @@ export default function Home() {
 
     <h1>
       WESCOOT NETWORK
-      <span>Buy Your Rank!.</span>
+      <span>Donate Server</span>
     </h1>
 
     <p>
       Awali petualanganmu di dunia WESCOOT.
       Dapatkan rank permanen, nikmati keuntungan eksklusif,
-      dan bangun legendamu di kerajaan Minecraft kami
-      
-      JAVA: mc.wescoot.xyz
-      Bedrock:mc.wescoot.xyz
-      Port: 25334
+      dan bangun legendamu di kerajaan Minecraft kami.
     </p>
 
     <div className="medieval-actions">
