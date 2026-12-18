@@ -47,10 +47,20 @@ const ranks = [
 ];
 
 function BrandMark() {
-  return <a className="brand" href="#home" aria-label="WESCOOT Store beranda">
-    <span className="brand-icon"><Sword size={20} strokeWidth={2.3} /></span>
-    <span>WESCOOT<span className="brand-muted"> STORE</span><small>THE OFFICIAL SERVER STORE</small></span>
-  </a>;
+  return (
+    <a className="brand" href="#home" aria-label="WESCOOT Store beranda">
+      <img
+        src="/wescoot-logo.png"
+        alt="WESCOOT Logo"
+        className="brand-logo"
+      />
+      <span>
+        WESCOOT<span className="brand-muted"> STORE</span>
+        <small>THE OFFICIAL SERVER STORE</small>
+      </span>
+    </a>
+  );
+}
 }
 
 export default function Home() {
