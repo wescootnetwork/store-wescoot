@@ -81,6 +81,12 @@ export default function Home() {
       </header>
 
 <section className="medieval-hero" id="home">
+  <img
+    src="/medieval-castle.png"
+    alt="WESCOOT Medieval Castle"
+    className="medieval-background"
+  />
+
   <div className="medieval-overlay" />
 
   <div className="medieval-content container">
