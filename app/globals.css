@@ -43,33 +43,31 @@
   align-items: center;
   overflow: hidden;
   padding: 90px 24px 105px;
+  background: #241532;
+}
 
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(18, 10, 29, 0.25) 0%,
-      rgba(31, 17, 46, 0.10) 50%,
-      rgba(22, 12, 34, 0.00) 100%
-    ),
-    url("/medieval-castle.png");
-
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+.medieval-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
 }
 
 .medieval-overlay {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
 
-  background:
-    radial-gradient(
-      circle at 75% 45%,
-      rgba(155, 91, 220, 0.08),
-      transparent 45%
-    );
+  background: linear-gradient(
+    90deg,
+    rgba(18, 10, 29, 0.35),
+    rgba(18, 10, 29, 0.08),
+    transparent
+  );
 }
 
 .medieval-content {
@@ -180,6 +178,7 @@
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 2px;
+  z-index: 2;
 }
 
 .medieval-bottom-line span:nth-child(even) {
