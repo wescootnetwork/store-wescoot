@@ -1,6 +1,10 @@
+"use client";
+
+import { useState } from "react";
+
 import {
   ArrowUpRight, ChevronDown, Crown, Gem, KeyRound, Menu,
-  ShieldCheck, Sparkles, Sword, Zap
+  ShieldCheck, Sparkles, Sword, Zap, X
 } from "lucide-react";
 
 const ranks = [
@@ -63,6 +67,23 @@ function BrandMark() {
 }
 
 export default function Home() {
+  const [selectedRank, setSelectedRank] = useState<(typeof ranks)[number] | null>(null);
+  const [edition, setEdition] = useState<"Java" | "Bedrock">("Java");
+  const [username, setUsername] = useState("");
+
+  const normalizedUsername = username.trim();
+
+  const validUsername =
+    edition === "Java"
+      ? /^[a-zA-Z0-9_]{3,16}$/.test(normalizedUsername)
+      : /^\.[a-zA-Z0-9_]{3,16}$/.test(normalizedUsername);
+
+  const openCheckout = (rank: (typeof ranks)[number]) => {
+    setSelectedRank(rank);
+    setEdition("Java");
+    setUsername("");
+  };
+
   return (
     <main>
       <div className="announcement"><Sparkles size={14} /> WELCOME TO WESCOOT STORE <span>•</span> LEVEL UP YOUR ADVENTURE</div>
@@ -153,7 +174,13 @@ export default function Home() {
                   {rank.features.map((feature) => <li key={feature}><span className="check">✓</span>{feature}</li>)}
                 </ul>
                 <div className="command-chip"><span>COMMAND KIT</span><code>{rank.kit}</code></div>
-                <a className="rank-button" href="#cara-beli">Pilih {rank.name} <ArrowUpRight size={16}/></a>
+                <button
+  className="rank-button"
+  type="button"
+  onClick={() => openCheckout(rank)}
+>
+  Pilih {rank.name} <ArrowUpRight size={16}/>
+</button>
               </article>
             ))}
           </div>
@@ -178,7 +205,115 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="buy-section" id="cara-beli">
+      {selectedRank && (
+  <div className="checkout-overlay">
+    <div className="checkout-modal">
+      <button
+        className="checkout-close"
+        type="button"
+        onClick={() => setSelectedRank(null)}
+        aria-label="Tutup checkout"
+      >
+        <X size={22} />
+      </button>
+
+      <div className="eyebrow">WESCOOT STORE CHECKOUT</div>
+      <h2>Lengkapi <span>Pesananmu.</span></h2>
+      <p className="checkout-description">
+        Masukkan informasi akun Minecraft untuk membeli rank.
+      </p>
+
+      <div className="checkout-product">
+        <span>RANK PILIHAN</span>
+        <strong>{selectedRank.name}</strong>
+        <b>Rp{selectedRank.price}</b>
+        <small>Rank permanen • Sekali bayar</small>
+      </div>
+
+      <label className="checkout-label">EDISI MINECRAFT</label>
+      <div className="edition-options">
+        <button
+          type="button"
+          className={edition === "Java" ? "edition-option selected" : "edition-option"}
+          onClick={() => {
+            setEdition("Java");
+            setUsername("");
+          }}
+        >
+          Java Edition
+        </button>
+
+        <button
+          type="button"
+          className={edition === "Bedrock" ? "edition-option selected" : "edition-option"}
+          onClick={() => {
+            setEdition("Bedrock");
+            setUsername("");
+          }}
+        >
+          Bedrock Edition
+        </button>
+      </div>
+
+      <label className="checkout-label" htmlFor="minecraft-username">
+        USERNAME MINECRAFT
+      </label>
+
+      <input
+        id="minecraft-username"
+        className="checkout-input"
+        type="text"
+        value={username}
+        onChange={(event) => setUsername(event.target.value)}
+        placeholder={edition === "Java" ? "Contoh: Steve" : "Contoh: .Steve"}
+        maxLength={17}
+        autoComplete="off"
+      />
+
+      <p className="checkout-hint">
+        {edition === "Java"
+          ? "Masukkan username Java tanpa awalan titik."
+          : "Masukkan username Floodgate dengan awalan titik (.)."}
+      </p>
+
+      {username.length > 0 && !validUsername && (
+        <p className="checkout-error">
+          {edition === "Java"
+            ? "Username Java harus 3–16 karakter, hanya huruf, angka, dan underscore."
+            : "Username Bedrock harus diawali titik, diikuti 3–16 karakter huruf, angka, atau underscore."}
+        </p>
+      )}
+
+      <div className="checkout-total">
+        <span>Total pesanan</span>
+        <strong>Rp{selectedRank.price}</strong>
+      </div>
+
+      <button
+        className="button button-primary checkout-submit"
+        type="button"
+        disabled={!validUsername}
+        onClick={() => {
+          alert(
+            "Ringkasan pesanan:\n" +
+            "Rank: " + selectedRank.name + "\n" +
+            "Edisi: " + edition + "\n" +
+            "Username: " + normalizedUsername + "\n" +
+            "Total: Rp" + selectedRank.price +
+            "\n\nCheckout pembayaran akan diintegrasikan pada tahap berikutnya."
+          );
+        }}
+      >
+        Konfirmasi Pesanan <ArrowUpRight size={17} />
+      </button>
+
+      <p className="checkout-secure">
+        <ShieldCheck size={15} />
+        Pastikan username sudah benar sebelum melanjutkan.
+      </p>
+    </div>
+  </div>
+)}
         <div className="container buy-inner">
           <div className="buy-icon"><Sparkles size={27}/></div>
           <div><div className="eyebrow">READY TO UPGRADE?</div><h2>YOUR NEXT CHAPTER <span>STARTS HERE.</span></h2><p>Sistem pembelian online akan segera hadir. Untuk saat ini, hubungi pengelola WESCOOT untuk informasi pembelian.</p></div>
