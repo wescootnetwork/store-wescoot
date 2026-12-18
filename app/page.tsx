@@ -80,31 +80,53 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="hero container" id="home">
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="pulse-dot"/> OFFICIAL WESCOOT STORE</div>
-          <h1>LEVEL UP<br/>YOUR <span>LEGEND.</span></h1>
-          <p className="hero-description">Bawa petualangan Minecraft-mu ke level berikutnya. Dapatkan rank permanen, akses eksklusif, dan bonus spesial di server WESCOOT.</p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#ranks">Jelajahi Rank <ArrowUpRight size={17}/></a>
-            <a className="button button-ghost" href="#benefits">Lihat Keuntungan</a>
-          </div>
-          <div className="hero-proof">
-            <span className="proof-icon"><ShieldCheck size={17}/></span>
-            <span><b>Rank permanen</b><small>Sekali beli, milik selamanya*</small></span>
-          </div>
-        </div>
-        <div className="hero-art" aria-label="Ilustrasi kristal ungu fantasi">
-          <div className="orbit orbit-one"></div><div className="orbit orbit-two"></div>
-          <div className="hero-glow"></div>
-          <div className="crystal crystal-back"></div>
-          <div className="crystal crystal-main"><div className="crystal-shine"></div></div>
-          <div className="floating-card card-top"><Crown size={17}/><span>PERMANENT RANK</span></div>
-          <div className="floating-card card-bottom"><Gem size={18}/><span>EXCLUSIVE BENEFITS</span></div>
-          <div className="spark spark-a">✦</div><div className="spark spark-b">✧</div><div className="spark spark-c">✦</div>
-        </div>
-        <div className="hero-bottom-line"><span>WESCOOT NETWORK</span><span>BUILT FOR ADVENTURERS</span><span>JAVA • BEDROCK</span></div>
-      </section>
+<section className="medieval-hero" id="home">
+  <div className="medieval-overlay" />
+
+  <div className="medieval-content container">
+    <div className="medieval-label">
+      <Sparkles size={14} />
+      THE OFFICIAL WESCOOT SERVER STORE
+    </div>
+
+    <h1>
+      ENTER THE
+      <span>WESCOOT NETWORK.</span>
+    </h1>
+
+    <p>
+      Awali petualanganmu di dunia WESCOOT.
+      Dapatkan rank permanen, nikmati keuntungan eksklusif,
+      dan bangun legendamu di kerajaan Minecraft kami.
+    </p>
+
+    <div className="medieval-actions">
+      <a className="button button-primary" href="#ranks">
+        Jelajahi Rank <ArrowUpRight size={17} />
+      </a>
+
+      <a className="button button-ghost" href="#benefits">
+        Lihat Keuntungan
+      </a>
+    </div>
+
+    <div className="medieval-proof">
+      <ShieldCheck size={18} />
+      <span>
+        <b>PERMANENT RANK</b>
+        <small>Sekali beli, milik selamanya</small>
+      </span>
+    </div>
+  </div>
+
+  <div className="medieval-bottom-line">
+    <span>WESCOOT NETWORK</span>
+    <span>✦</span>
+    <span>BUILT FOR ADVENTURERS</span>
+    <span>✦</span>
+    <span>JAVA • BEDROCK</span>
+  </div>
+</section>
 
       <section className="rank-section" id="ranks">
         <div className="container">
