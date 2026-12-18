@@ -61,7 +61,6 @@ function BrandMark() {
     </a>
   );
 }
-}
 
 export default function Home() {
   return (
