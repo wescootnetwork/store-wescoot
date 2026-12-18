@@ -90,14 +90,18 @@ export default function Home() {
     </div>
 
     <h1>
-      mc.wescoot.xyz
-      <span>WESCOOT NETWORK.</span>
+      WESCOOT NETWORK
+      <span>Buy Your Rank!.</span>
     </h1>
 
     <p>
       Awali petualanganmu di dunia WESCOOT.
       Dapatkan rank permanen, nikmati keuntungan eksklusif,
-      dan bangun legendamu di kerajaan Minecraft kami.
+      dan bangun legendamu di kerajaan Minecraft kami
+      
+      JAVA: mc.wescoot.xyz
+      Bedrock:mc.wescoot.xyz
+      Port: 25334
     </p>
 
     <div className="medieval-actions">
