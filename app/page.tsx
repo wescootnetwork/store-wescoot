@@ -90,7 +90,7 @@ export default function Home() {
     </div>
 
     <h1>
-      ENTER THE
+      mc.wescoot.xyz
       <span>WESCOOT NETWORK.</span>
     </h1>
 
