@@ -16,7 +16,7 @@ const ranks = [
   },
   {
     name: "DIVINE",
-    price: "40.000",
+    price: "55.000",
     subtitle: "Lebih banyak ruang untuk petualangan.",
     kit: "/kit divine",
     homes: "10",
