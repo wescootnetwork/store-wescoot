@@ -231,18 +231,53 @@ background-image:
 background-size: cover;
 background-position: center center;
 background-repeat: no-repeat;
+
+/* CHECKOUT POPUP - CENTER SCREEN */
 .checkout-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(5, 4, 15, 0.85);
-  backdrop-filter: blur(10px);
+
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+
+  padding: 24px;
+  background: rgba(8, 5, 18, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
   overflow-y: auto;
 }
+
+.checkout-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+
+  margin: auto;
+  flex-shrink: 0;
+
+  background: #151020;
+  border: 1px solid rgba(180, 130, 255, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.65);
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .checkout-overlay {
+    padding: 14px;
+  }
+
+  .checkout-modal {
+    max-height: calc(100dvh - 28px);
+    border-radius: 16px;
+  }
+}
+
 
 .checkout-modal {
   position: relative;
