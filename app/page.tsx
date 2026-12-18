@@ -314,6 +314,8 @@ export default function Home() {
     </div>
   </div>
 )}
+
+      <section className="buy-section" id="cara-beli">
         <div className="container buy-inner">
           <div className="buy-icon"><Sparkles size={27}/></div>
           <div><div className="eyebrow">READY TO UPGRADE?</div><h2>YOUR NEXT CHAPTER <span>STARTS HERE.</span></h2><p>Sistem pembelian online akan segera hadir. Untuk saat ini, hubungi pengelola WESCOOT untuk informasi pembelian.</p></div>
