@@ -64,23 +64,12 @@
 }
 
 .medieval-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
   background:
-    radial-gradient(
-      circle at 75% 45%,
-      rgba(155, 91, 220, 0.20),
-      transparent 45%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(41, 22, 57, 0.12),
-      rgba(15, 9, 24, 0.30)
-    );
-}
+  radial-gradient(
+    circle at 75% 45%,
+    rgba(155, 91, 220, 0.08),
+    transparent 45%
+  );
 
 .medieval-content {
   position: relative;
@@ -230,17 +219,15 @@
 }
 
 /* FIX: Medieval Castle Background */
-.medieval-hero {
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(18, 10, 29, 0.78) 0%,
-      rgba(18, 10, 29, 0.35) 55%,
-      rgba(18, 10, 29, 0.12) 100%
-    ),
-    url("/medieval-castle.png") !important;
+background-image:
+  linear-gradient(
+    90deg,
+    rgba(18, 10, 29, 0.25) 0%,
+    rgba(31, 17, 46, 0.10) 50%,
+    rgba(22, 12, 34, 0.00) 100%
+  ),
+  url("/medieval-castle.png");
 
-  background-size: cover !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-}
+background-size: cover;
+background-position: center center;
+background-repeat: no-repeat;
