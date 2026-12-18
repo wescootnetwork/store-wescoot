@@ -47,29 +47,30 @@
   background-image:
     linear-gradient(
       90deg,
-      rgba(18, 10, 29, 0.91) 0%,
-      rgba(31, 17, 46, 0.72) 45%,
-      rgba(22, 12, 34, 0.30) 100%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(18, 10, 29, 0.95) 0%,
-      transparent 45%
+      rgba(18, 10, 29, 0.25) 0%,
+      rgba(31, 17, 46, 0.10) 50%,
+      rgba(22, 12, 34, 0.00) 100%
     ),
     url("/medieval-castle.png");
 
   background-size: cover;
-  background-position: center 52%;
+  background-position: center center;
   background-repeat: no-repeat;
 }
 
 .medieval-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
   background:
-  radial-gradient(
-    circle at 75% 45%,
-    rgba(155, 91, 220, 0.08),
-    transparent 45%
-  );
+    radial-gradient(
+      circle at 75% 45%,
+      rgba(155, 91, 220, 0.08),
+      transparent 45%
+    );
+}
 
 .medieval-content {
   position: relative;
