@@ -164,71 +164,56 @@ export default function Home() {
             <div><div className="eyebrow"><span className="eyebrow-line"/> CHOOSE YOUR POWER</div><h2>FIND YOUR <span>RANK.</span></h2></div>
             <p>Pilih rank yang cocok dengan gaya bermainmu.<br/>Semua rank berlaku permanen.</p>
           </div>
+         
           <div className="rank-grid">
             {ranks.map((rank) => (
               <article className={`rank-card ${rank.style}`} key={rank.name}>
-                <div className="rank-card-top"><span className="rank-label">{rank.label}</span><span className="rank-gem"><Gem size={19}/></span></div>
+                <div className="rank-card-top">
+                  <span className="rank-label">{rank.label}</span>
+                  <span className="rank-gem">
+                    <Gem size={19} />
+                  </span>
+                </div>
+
                 <div className="rank-name">{rank.name}</div>
                 <p className="rank-subtitle">{rank.subtitle}</p>
-                <div className="price"><span>Rp</span>{rank.price}<small> / sekali bayar</small></div>
+
+                <div className="price">
+                  <span>Rp</span>{rank.price}
+                  <small> / sekali bayar</small>
+                </div>
+
                 <div className="rank-divider"></div>
                 <div className="feature-title">YANG KAMU DAPATKAN</div>
+
                 <ul className="feature-list">
-                  {rank.features.map((feature) => <li key={feature}><span className="check">✓</span>{feature}</li>)}
+                  {rank.features.map((feature) => (
+                    <li key={feature}>
+                      <span className="check">✓</span>
+                      {feature}
+                    </li>
+                  ))}
                 </ul>
-                <div className="command-chip"><span>COMMAND KIT</span><code>{rank.kit}</code></div>
-<button
-  className="rank-button"
-  type="button"
-  onClick={() => openCheckout(rank)}
->
-  Pilih {rank.name} <ArrowUpRight size={16}/>
-</button>
-</article>
-))}
-</div>
 
-  setIsSubmitting(true);
-  setCheckoutError("");
-  setCreatedOrder("");
+                <div className="command-chip">
+                  <span>COMMAND KIT</span>
+                  <code>{rank.kit}</code>
+                </div>
 
-  try {
-    const response = await fetch("/api/orders", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        rank_slug: selectedRank.name.toLowerCase(),
-        minecraft_username: normalizedUsername,
-        minecraft_edition: edition,
-      }),
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error || "Gagal membuat pesanan.");
-    }
-
-    setCreatedOrder(result.order.order_number);
-  } catch (error) {
-    setCheckoutError(
-      error instanceof Error
-        ? error.message
-        : "Terjadi kesalahan. Silakan coba lagi."
-    );
-  } finally {
-    setIsSubmitting(false);
-  }
-}}
->
-  Pilih {rank.name} <ArrowUpRight size={16}/>
-</button>
+                <button
+                  className="rank-button"
+                  type="button"
+                  onClick={() => openCheckout(rank)}
+                >
+                  Pilih {rank.name} <ArrowUpRight size={16} />
+                </button>
               </article>
             ))}
           </div>
-          <p className="price-note">Harga dalam Rupiah (IDR). Pastikan membaca detail produk sebelum melakukan pembelian.</p>
+
+       <p className="price-note">
+          Harga dalam Rupiah (IDR). Pastikan membaca detail produk sebelum melakukan pembelian.
+         </p>
         </div>
       </section>
 
