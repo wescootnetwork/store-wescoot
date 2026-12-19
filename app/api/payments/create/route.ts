@@ -56,11 +56,12 @@ export async function POST(request: Request) {
     }
 
     if (order.snap_token) {
-      return NextResponse.json({
-        success: true,
-        token: order.snap_token,
-      });
-    }
+  return NextResponse.json({
+  success: true,
+  token: transaction.token,
+  client_key: clientKey,
+});
+}
 
 const transaction = await snap.createTransaction({
   transaction_details: {
