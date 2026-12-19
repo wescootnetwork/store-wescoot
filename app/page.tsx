@@ -328,67 +328,69 @@ export default function Home() {
         </p>
       )}
 
-   <div className="checkout-total">
+   
+      <div className="checkout-total">
         <span>Total pesanan</span>
         <strong>Rp{selectedRank.price}</strong>
       </div>
-      
-  <button
-  className="button button-primary checkout-submit"
-  type="button"
-  disabled={!validUsername || isSubmitting || !!createdOrder}
-  onClick={async () => {
-    if (!selectedRank || !validUsername || isSubmitting) return;
 
-    setIsSubmitting(true);
-    setCheckoutError("");
-    setCreatedOrder("");
+      <button
+        className="button button-primary checkout-submit"
+        type="button"
+        disabled={!validUsername || isSubmitting || !!createdOrder}
+        onClick={async () => {
+          if (!selectedRank || !validUsername || isSubmitting) return;
 
-    try {
-      const response = await fetch("/api/orders", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          rank_slug: selectedRank.name.toLowerCase(),
-          minecraft_username: normalizedUsername,
-          minecraft_edition: edition,
-        }),
-      });
+          setIsSubmitting(true);
+          setCheckoutError("");
+          setCreatedOrder("");
 
-      const result = await response.json();
+          try {
+            const response = await fetch("/api/orders", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                rank_slug: selectedRank.name.toLowerCase(),
+                minecraft_username: normalizedUsername,
+                minecraft_edition: edition,
+              }),
+            });
 
-      if (!response.ok) {
-        throw new Error(result.error || "Gagal membuat pesanan.");
-      }
+            const result = await response.json();
 
-      setCreatedOrder(result.order.order_number);
-    } catch (error) {
-      setCheckoutError(
-        error instanceof Error
-          ? error.message
-          : "Terjadi kesalahan. Silakan coba lagi."
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
-  }}
->
-  {isSubmitting ? "Menyimpan Pesanan..." : "Konfirmasi Pesanan"}
-  {!isSubmitting && <ArrowUpRight size={17} />}
-</button>
+            if (!response.ok) {
+              throw new Error(result.error || "Gagal membuat pesanan.");
+            }
 
-{checkoutError && (
-  <p className="checkout-error">{checkoutError}</p>
-)}
+            setCreatedOrder(result.order.order_number);
+          } catch (error) {
+            setCheckoutError(
+              error instanceof Error
+                ? error.message
+                : "Terjadi kesalahan. Silakan coba lagi."
+            );
+          } finally {
+            setIsSubmitting(false);
+          }
+        }}
+      >
+        {isSubmitting ? "Menyimpan Pesanan..." : "Konfirmasi Pesanan"}
+        {!isSubmitting && <ArrowUpRight size={17} />}
+      </button>
 
-{createdOrder && (
-  <div className="checkout-success">
-    Pesanan berhasil dibuat!
-    <p>Nomor pesanan: {createdOrder}</p>
-  </div>
-)}
+      {checkoutError && (
+        <p className="checkout-error">{checkoutError}</p>
+      )}
+
+      {createdOrder && (
+        <div className="checkout-success">
+          Pesanan berhasil dibuat!
+          <p>Nomor pesanan: {createdOrder}</p>
+        </div>
+      )}
+
 
       <p className="checkout-secure">
         <ShieldCheck size={15} />
