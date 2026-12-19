@@ -6,17 +6,6 @@ import * as midtransClient from "midtrans-client";
 export const runtime = "nodejs";
 
 const serverKey = process.env.MIDTRANS_SERVER_KEY;
-const clientKey = process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY;
-
-if (!serverKey || !clientKey) {
-  throw new Error("Kredensial Midtrans belum diatur");
-}
-
-const snap = new midtransClient.Snap({
-  isProduction: false,
-  serverKey,
-  clientKey,
-});
 
 if (!serverKey) {
   throw new Error("MIDTRANS_SERVER_KEY belum diatur");
@@ -71,25 +60,24 @@ export async function POST(request: Request) {
       });
     }
 
-    const transactionParams = {
-  transaction_details: {
-    order_id: order.order_number,
-    gross_amount: order.rank_price,
-  },
-  item_details: [
-    {
-      id: order.rank_slug,
-      price: order.rank_price,
-      quantity: 1,
-      name: `WESCOOT Rank ${order.rank_slug}`,
-    },
-  ],
-  customer_details: {
-    first_name: order.minecraft_username,
-  },
-};
+    const transaction = await snap.createTransaction({
+      transaction_details: {
+        order_id: order.order_number,
+        gross_amount: order.rank_price,
+      },
+      item_details: [
+        {
+          id: order.rank_slug,
+          price: order.rank_price,
+          quantity: 1,
+          name: `WESCOOT Rank ${order.rank_slug}`,
+        },
+      ],
+      customer_details: {
+        first_name: order.minecraft_username,
+      },
+    });
 
-const transaction = await snap.createTransaction(transactionParams);
     const { error: updateError } = await supabaseAdmin
       .from("orders")
       .update({
