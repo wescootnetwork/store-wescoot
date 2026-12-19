@@ -1,6 +1,21 @@
 "use client";
 
 import { useState } from "react";
+declare global {
+  interface Window {
+    snap?: {
+      pay: (
+        token: string,
+        options?: {
+          onSuccess?: (result: unknown) => void;
+          onPending?: (result: unknown) => void;
+          onError?: (result: unknown) => void;
+          onClose?: () => void;
+        }
+      ) => void;
+    };
+  }
+}
 
 import {
   ArrowUpRight, ChevronDown, Crown, Gem, KeyRound, Menu,
@@ -322,47 +337,131 @@ export default function Home() {
         className="button button-primary checkout-submit"
         type="button"
         disabled={!validUsername || isSubmitting || !!createdOrder}
-        onClick={async () => {
-          if (!selectedRank || !validUsername || isSubmitting) return;
+        
+<button
+  className="button button-primary checkout-submit"
+  type="button"
+  disabled={!validUsername || isSubmitting || !!createdOrder}
+  onClick={async () => {
+    if (!selectedRank || !validUsername || isSubmitting) return;
 
-          setIsSubmitting(true);
-          setCheckoutError("");
-          setCreatedOrder("");
+    setIsSubmitting(true);
+    setCheckoutError("");
+    setCreatedOrder("");
 
+    try {
+      // 1. Membuat pesanan
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          rank_slug: selectedRank.name.toLowerCase(),
+          minecraft_username: normalizedUsername,
+          minecraft_edition: edition,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Gagal membuat pesanan.");
+      }
+
+      const orderNumber = result.order.order_number;
+
+      // 2. Meminta token pembayaran Midtrans
+      const paymentResponse = await fetch("/api/payments/create", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          order_number: orderNumber,
+        }),
+      });
+
+      const paymentResult = await paymentResponse.json();
+
+      if (!paymentResponse.ok) {
+        throw new Error(
+          paymentResult.error || "Gagal membuat pembayaran."
+        );
+      }
+
+      const token = paymentResult.token;
+      const clientKey = paymentResult.client_key;
+
+      if (!token || !clientKey) {
+        throw new Error("Token atau Client Key Midtrans tidak ditemukan.");
+      }
+
+      // 3. Membuka Midtrans Snap
+      const openPayment = () => {
+        if (!window.snap) {
+          throw new Error("Midtrans Snap belum berhasil dimuat.");
+        }
+
+        window.snap.pay(token, {
+          onSuccess: () => {
+            setCheckoutError("");
+            setCreatedOrder(orderNumber);
+          },
+          onPending: () => {
+            setCreatedOrder(orderNumber);
+          },
+          onError: () => {
+            setCheckoutError(
+              "Pembayaran mengalami kendala. Silakan coba lagi."
+            );
+          },
+          onClose: () => {
+            setCreatedOrder(orderNumber);
+          },
+        });
+      };
+
+      if (window.snap) {
+        openPayment();
+      } else {
+        const script = document.createElement("script");
+
+        script.src = "https://app.sandbox.midtrans.com/snap/snap.js";
+        script.setAttribute("data-client-key", clientKey);
+
+        script.onload = () => {
           try {
-            const response = await fetch("/api/orders", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                rank_slug: selectedRank.name.toLowerCase(),
-                minecraft_username: normalizedUsername,
-                minecraft_edition: edition,
-              }),
-            });
-
-            const result = await response.json();
-
-            if (!response.ok) {
-              throw new Error(result.error || "Gagal membuat pesanan.");
-            }
-
-            setCreatedOrder(result.order.order_number);
+            openPayment();
           } catch (error) {
             setCheckoutError(
               error instanceof Error
                 ? error.message
-                : "Terjadi kesalahan. Silakan coba lagi."
+                : "Gagal membuka pembayaran."
             );
-          } finally {
-            setIsSubmitting(false);
           }
-        }}
-      >
-        {isSubmitting ? "Menyimpan Pesanan..." : "Konfirmasi Pesanan"}
-        {!isSubmitting && <ArrowUpRight size={17} />}
-      </button>
+        };
+
+        script.onerror = () => {
+          setCheckoutError("Gagal memuat Midtrans Snap.");
+        };
+
+        document.body.appendChild(script);
+      }
+    } catch (error) {
+      setCheckoutError(
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan. Silakan coba lagi."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }}
+>
+  {isSubmitting ? "Menyiapkan Pembayaran..." : "Bayar Sekarang"}
+  {!isSubmitting && <ArrowUpRight size={17} />}
+</button>
 
       {checkoutError && (
         <p className="checkout-error">{checkoutError}</p>
