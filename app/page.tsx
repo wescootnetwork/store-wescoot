@@ -180,8 +180,10 @@ export default function Home() {
  <button
   className="rank-button"
   type="button"
-  onClick={async () => {
-    if (!selectedRank || !validUsername || isSubmitting) return;
+  onClick={() => alert("TOMBOL VIP BERFUNGSI!")}
+>
+  Pilih {rank.name} <ArrowUpRight size={16}/>
+</button>
     
   setIsSubmitting(true);
   setCheckoutError("");
