@@ -177,12 +177,12 @@ export default function Home() {
                   {rank.features.map((feature) => <li key={feature}><span className="check">✓</span>{feature}</li>)}
                 </ul>
                 <div className="command-chip"><span>COMMAND KIT</span><code>{rank.kit}</code></div>
-                <button
+ <button
   className="rank-button"
   type="button"
   onClick={async () => {
-  if (!selectedRank || !validUsername || isSubmitting) return;
-
+    if (!selectedRank || !validUsername || isSubmitting) return;
+    
   setIsSubmitting(true);
   setCheckoutError("");
   setCreatedOrder("");
