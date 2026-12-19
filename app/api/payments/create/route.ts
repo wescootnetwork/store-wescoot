@@ -1,7 +1,7 @@
 
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import midtransClient from "midtrans-client";
+import * as midtransClient from "midtrans-client";
 
 export const runtime = "nodejs";
 
