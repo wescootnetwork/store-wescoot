@@ -335,6 +335,7 @@ export default function Home() {
 
       <button
        
+
 <button
   className="button button-primary checkout-submit"
   type="button"
@@ -381,22 +382,14 @@ export default function Home() {
   {!isSubmitting && <ArrowUpRight size={17} />}
 </button>
 
-      >
-        {isSubmitting ? "Menyimpan Pesanan..." : "Konfirmasi Pesanan"}
-        {!isSubmitting && <ArrowUpRight size={17} />}
-      </button>
-      {checkoutError && (
-  <p className="checkout-error">
-    {checkoutError}
-  </p>
+{checkoutError && (
+  <p className="checkout-error">{checkoutError}</p>
 )}
 
 {createdOrder && (
   <div className="checkout-success">
-    <ShieldCheck size={20} />
-    <strong>Pesanan berhasil dibuat!</strong>
+    Pesanan berhasil dibuat!
     <p>Nomor pesanan: {createdOrder}</p>
-    <p>Silakan lanjutkan ke tahap pembayaran.</p>
   </div>
 )}
 
