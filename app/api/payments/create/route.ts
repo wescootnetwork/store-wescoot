@@ -62,23 +62,12 @@ export async function POST(request: Request) {
       });
     }
 
-    const transaction = await snap.createTransaction({
-      transaction_details: {
-        order_id: order.order_number,
-        gross_amount: order.rank_price,
-      },
-      item_details: [
-        {
-          id: order.rank_slug,
-          price: order.rank_price,
-          quantity: 1,
-          name: `WESCOOT Rank ${order.rank_slug}`,
-        },
-      ],
-      customer_details: {
-        first_name: order.minecraft_username,
-      },
-    });
+const transaction = await snap.createTransaction({
+  transaction_details: {
+    order_id: order.order_number,
+    gross_amount: Number(order.rank_price),
+  },
+});
 
     const { error: updateError } = await supabaseAdmin
       .from("orders")
