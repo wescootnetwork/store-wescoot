@@ -185,7 +185,6 @@ export default function Home() {
   Pilih {rank.name} <ArrowUpRight size={16}/>
 </button>
 </article>
-</>
 ))}
 </div>
 
