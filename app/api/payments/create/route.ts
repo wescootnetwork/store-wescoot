@@ -6,14 +6,16 @@ import * as midtransClient from "midtrans-client";
 export const runtime = "nodejs";
 
 const serverKey = process.env.MIDTRANS_SERVER_KEY;
+const clientKey = process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY;
 
-if (!serverKey) {
-  throw new Error("MIDTRANS_SERVER_KEY belum diatur");
+if (!serverKey || !clientKey) {
+  throw new Error("Kredensial Midtrans belum diatur");
 }
 
 const snap = new midtransClient.Snap({
   isProduction: false,
   serverKey,
+  clientKey,
 });
 
 export async function POST(request: Request) {
