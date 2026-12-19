@@ -70,6 +70,9 @@ export default function Home() {
   const [selectedRank, setSelectedRank] = useState<(typeof ranks)[number] | null>(null);
   const [edition, setEdition] = useState<"Java" | "Bedrock">("Java");
   const [username, setUsername] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
+  const [createdOrder, setCreatedOrder] = useState("");
 
   const normalizedUsername = username.trim();
 
@@ -177,7 +180,43 @@ export default function Home() {
                 <button
   className="rank-button"
   type="button"
-  onClick={() => openCheckout(rank)}
+  onClick={async () => {
+  if (!selectedRank || !validUsername || isSubmitting) return;
+
+  setIsSubmitting(true);
+  setCheckoutError("");
+  setCreatedOrder("");
+
+  try {
+    const response = await fetch("/api/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        rank_slug: selectedRank.name.toLowerCase(),
+        minecraft_username: normalizedUsername,
+        minecraft_edition: edition,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Gagal membuat pesanan.");
+    }
+
+    setCreatedOrder(result.order.order_number);
+  } catch (error) {
+    setCheckoutError(
+      error instanceof Error
+        ? error.message
+        : "Terjadi kesalahan. Silakan coba lagi."
+    );
+  } finally {
+    setIsSubmitting(false);
+  }
+}}
 >
   Pilih {rank.name} <ArrowUpRight size={16}/>
 </button>
@@ -292,7 +331,7 @@ export default function Home() {
       <button
         className="button button-primary checkout-submit"
         type="button"
-        disabled={!validUsername}
+        disabled={!validUsername || isSubmitting || !!createdOrder}
         onClick={() => {
           alert(
             "Ringkasan pesanan:\n" +
@@ -304,8 +343,23 @@ export default function Home() {
           );
         }}
       >
-        Konfirmasi Pesanan <ArrowUpRight size={17} />
+        {isSubmitting ? "Menyimpan Pesanan..." : "Konfirmasi Pesanan"}
+        {!isSubmitting && <ArrowUpRight size={17} />}
       </button>
+      {checkoutError && (
+  <p className="checkout-error">
+    {checkoutError}
+  </p>
+)}
+
+{createdOrder && (
+  <div className="checkout-success">
+    <ShieldCheck size={20} />
+    <strong>Pesanan berhasil dibuat!</strong>
+    <p>Nomor pesanan: {createdOrder}</p>
+    <p>Silakan lanjutkan ke tahap pembayaran.</p>
+  </div>
+)}
 
       <p className="checkout-secure">
         <ShieldCheck size={15} />
