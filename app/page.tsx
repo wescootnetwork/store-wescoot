@@ -177,14 +177,18 @@ export default function Home() {
                   {rank.features.map((feature) => <li key={feature}><span className="check">✓</span>{feature}</li>)}
                 </ul>
                 <div className="command-chip"><span>COMMAND KIT</span><code>{rank.kit}</code></div>
- <button
+<button
   className="rank-button"
   type="button"
-  onClick={() => alert("TOMBOL VIP BERFUNGSI!")}
+  onClick={() => openCheckout(rank)}
 >
   Pilih {rank.name} <ArrowUpRight size={16}/>
 </button>
-    
+</article>
+</>
+))}
+</div>
+
   setIsSubmitting(true);
   setCheckoutError("");
   setCreatedOrder("");
@@ -331,19 +335,53 @@ export default function Home() {
       </div>
 
       <button
-        className="button button-primary checkout-submit"
-        type="button"
-        disabled={!validUsername || isSubmitting || !!createdOrder}
-        onClick={() => {
-          alert(
-            "Ringkasan pesanan:\n" +
-            "Rank: " + selectedRank.name + "\n" +
-            "Edisi: " + edition + "\n" +
-            "Username: " + normalizedUsername + "\n" +
-            "Total: Rp" + selectedRank.price +
-            "\n\nCheckout pembayaran akan diintegrasikan pada tahap berikutnya."
-          );
-        }}
+       
+<button
+  className="button button-primary checkout-submit"
+  type="button"
+  disabled={!validUsername || isSubmitting || !!createdOrder}
+  onClick={async () => {
+    if (!selectedRank || !validUsername || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setCheckoutError("");
+    setCreatedOrder("");
+
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          rank_slug: selectedRank.name.toLowerCase(),
+          minecraft_username: normalizedUsername,
+          minecraft_edition: edition,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Gagal membuat pesanan.");
+      }
+
+      setCreatedOrder(result.order.order_number);
+    } catch (error) {
+      setCheckoutError(
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan. Silakan coba lagi."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }}
+>
+  {isSubmitting ? "Menyimpan Pesanan..." : "Konfirmasi Pesanan"}
+  {!isSubmitting && <ArrowUpRight size={17} />}
+</button>
+
       >
         {isSubmitting ? "Menyimpan Pesanan..." : "Konfirmasi Pesanan"}
         {!isSubmitting && <ArrowUpRight size={17} />}
