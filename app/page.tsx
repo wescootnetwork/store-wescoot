@@ -328,7 +328,6 @@ export default function Home() {
         </p>
       )}
 
-   
       <div className="checkout-total">
         <span>Total pesanan</span>
         <strong>Rp{selectedRank.price}</strong>
@@ -390,7 +389,6 @@ export default function Home() {
           <p>Nomor pesanan: {createdOrder}</p>
         </div>
       )}
-
 
       <p className="checkout-secure">
         <ShieldCheck size={15} />
