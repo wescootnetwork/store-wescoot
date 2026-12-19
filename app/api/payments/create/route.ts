@@ -55,12 +55,12 @@ export async function POST(request: Request) {
       );
     }
 
-    if (order.snap_token) {
+if (order.snap_token) {
   return NextResponse.json({
-  success: true,
-  token: transaction.token,
-  client_key: clientKey,
-});
+    success: true,
+    token: order.snap_token,
+    client_key: clientKey,
+  });
 }
 
 const transaction = await snap.createTransaction({
@@ -70,28 +70,29 @@ const transaction = await snap.createTransaction({
   },
 });
 
-    const { error: updateError } = await supabaseAdmin
-      .from("orders")
-      .update({
-        snap_token: transaction.token,
-        payment_provider: "midtrans",
-      })
-      .eq("id", order.id)
-      .eq("payment_status", "pending");
+const { error: updateError } = await supabaseAdmin
+  .from("orders")
+  .update({
+    snap_token: transaction.token,
+    payment_provider: "midtrans",
+  })
+  .eq("id", order.id)
+  .eq("payment_status", "pending");
 
-    if (updateError) {
-      console.error("Snap token save error:", updateError);
+if (updateError) {
+  console.error("Snap token save error:", updateError);
 
-      return NextResponse.json(
-        { error: "Gagal menyimpan token pembayaran." },
-        { status: 500 }
-      );
-    }
+  return NextResponse.json(
+    { error: "Gagal menyimpan token pembayaran." },
+    { status: 500 }
+  );
+}
 
-    return NextResponse.json({
-      success: true,
-      token: transaction.token,
-    });
+return NextResponse.json({
+  success: true,
+  token: transaction.token,
+  client_key: clientKey,
+});
   } catch (error) {
     console.error("Midtrans create transaction error:", error);
 
