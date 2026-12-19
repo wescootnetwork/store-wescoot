@@ -332,12 +332,7 @@ export default function Home() {
         <span>Total pesanan</span>
         <strong>Rp{selectedRank.price}</strong>
       </div>
-
-      <button
-        className="button button-primary checkout-submit"
-        type="button"
-        disabled={!validUsername || isSubmitting || !!createdOrder}
-        
+      
 <button
   className="button button-primary checkout-submit"
   type="button"
