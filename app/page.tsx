@@ -462,12 +462,84 @@ export default function Home() {
         <p className="checkout-error">{checkoutError}</p>
       )}
 
-      {createdOrder && (
-        <div className="checkout-success">
-          Pesanan berhasil dibuat!
-          <p>Nomor pesanan: {createdOrder}</p>
-        </div>
-      )}
+      
+{createdOrder && (
+  <div className="checkout-success">
+    <strong>Pesanan berhasil dibuat!</strong>
+
+    <p>Nomor pesanan: {createdOrder}</p>
+
+    <button
+      className="button button-primary checkout-submit"
+      type="button"
+      disabled={isSubmitting}
+      onClick={async () => {
+        setIsSubmitting(true);
+        setCheckoutError("");
+
+        try {
+          const response = await fetch("/api/payments/create", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              order_number: createdOrder,
+            }),
+          });
+
+          const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(
+              result.error || "Gagal membuka pembayaran."
+            );
+          }
+
+          if (!result.token || !result.client_key) {
+            throw new Error("Token pembayaran tidak ditemukan.");
+          }
+
+          if (!window.snap) {
+            throw new Error(
+              "Midtrans Snap belum dimuat. Silakan muat ulang halaman."
+            );
+          }
+
+          window.snap.pay(result.token, {
+            onSuccess: () => {
+              setCheckoutError("");
+            },
+            onPending: () => {
+              setCheckoutError("");
+            },
+            onError: () => {
+              setCheckoutError(
+                "Pembayaran mengalami kendala. Silakan coba lagi."
+              );
+            },
+            onClose: () => {},
+          });
+        } catch (error) {
+          setCheckoutError(
+            error instanceof Error
+              ? error.message
+              : "Gagal membuka pembayaran."
+          );
+        } finally {
+          setIsSubmitting(false);
+        }
+      }}
+    >
+      {isSubmitting
+        ? "Membuka Pembayaran..."
+        : "Lanjutkan Pembayaran"}
+
+      {!isSubmitting && <ArrowUpRight size={17} />}
+    </button>
+  </div>
+)}
+
 
       <p className="checkout-secure">
         <ShieldCheck size={15} />
