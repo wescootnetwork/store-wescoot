@@ -141,14 +141,35 @@ export async function POST(request: Request) {
       });
     }
 
-    const snap = new midtransClient.Snap({
-      isProduction: false,
-      serverKey,
-      clientKey: process.env.MIDTRANS_PUBLIC_KEY || "",
-    });
+    const authorization = Buffer.from(
+  `${serverKey}:`
+).toString("base64");
 
-    // Periksa status transaksi langsung ke Midtrans.
-    const transaction = await snap.transaction.status(orderId);
+const statusResponse = await fetch(
+  `https://api.sandbox.midtrans.com/v2/${encodeURIComponent(orderId)}/status`,
+  {
+    method: "GET",
+    headers: {
+      Authorization: `Basic ${authorization}`,
+      Accept: "application/json",
+    },
+    cache: "no-store",
+  }
+);
+
+if (!statusResponse.ok) {
+  console.error(
+    "Midtrans status API error:",
+    statusResponse.status
+  );
+
+  return NextResponse.json(
+    { error: "Gagal memverifikasi status transaksi." },
+    { status: 502 }
+  );
+}
+
+const transaction = await statusResponse.json();
 
     if (
       transaction.order_id !== order.order_number ||
