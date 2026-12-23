@@ -45,9 +45,8 @@ function sameAmount(first: unknown, second: unknown) {
 export async function POST(request: Request) {
   try {
     const serverKey = process.env.MIDTRANS_SERVER_KEY;
-    const signatureSecretKey = process.env.MIDTRANS_SIGNATURE_KEY;
 
-    if (!serverKey || !signatureSecretKey) {
+    if (!serverKey) {
       console.error("Midtrans webhook credentials are missing.");
 
       return NextResponse.json(
@@ -89,7 +88,7 @@ export async function POST(request: Request) {
       statusCode,
       grossAmount,
       receivedSignature,
-      signatureSecretKey
+      serverKey
     );
 
     if (!validSignature) {
@@ -202,22 +201,34 @@ const transaction = await statusResponse.json();
       });
     }
 
-    const { error: updateError } = await supabaseAdmin
-      .from("orders")
-      .update({
-        payment_status: "paid",
-      })
-      .eq("id", order.id)
-      .eq("payment_status", "pending");
+    const { data: updatedOrder, error: updateError } =
+  await supabaseAdmin
+    .from("orders")
+    .update({
+      payment_status: "paid",
+      payment_reference: String(transaction.transaction_id),
+      paid_at: new Date().toISOString(),
+    })
+    .eq("id", order.id)
+    .in("payment_status", ["waiting", "pending"])
+    .select("id, payment_status")
+    .maybeSingle();
 
-    if (updateError) {
-      console.error("Payment status update error:", updateError);
+if (updateError) {
+  console.error("Payment status update error:", updateError);
 
-      return NextResponse.json(
-        { error: "Gagal memperbarui status pembayaran." },
-        { status: 500 }
-      );
-    }
+  return NextResponse.json(
+    { error: "Gagal memperbarui status pembayaran." },
+    { status: 500 }
+  );
+}
+
+if (!updatedOrder) {
+  return NextResponse.json(
+    { error: "Status pesanan tidak berhasil diperbarui." },
+    { status: 409 }
+  );
+}
 
     return NextResponse.json({
       success: true,
