@@ -23,10 +23,23 @@
 }
 
 /* Logo untuk layar HP */
+/* Logo dan Navbar untuk layar HP */
 @media (max-width: 650px) {
   .brand-logo {
     width: 46px;
     height: 46px;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .nav-cta {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: block;
   }
 }
 
