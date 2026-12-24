@@ -112,6 +112,7 @@ export default function Home() {
             <a className="active" href="#home">Home</a>
             <a href="#ranks">Rank Store</a>
             <a href="#benefits">Keuntungan</a>
+            <a href="/cek-pesanan">Cek Pesanan</a>
             <a href="#faq">FAQ</a>
           </nav>
           <a className="nav-cta" href="#ranks">Lihat Rank <ArrowUpRight size={16}/></a>
