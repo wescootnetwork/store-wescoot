@@ -22,48 +22,82 @@ import {
   ShieldCheck, Sparkles, Sword, Zap, X
 } from "lucide-react";
 
-const ranks = [
-  {
-    name: "VIP",
-    price: "30.000",
-    subtitle: "Langkah awal jadi pemain istimewa.",
-    kit: "/kit vip",
-    homes: "5",
-    features: ["Kit VIP eksklusif", "5 slot /sethome", "Rank berlaku permanen"],
-    style: "vip",
-    label: "STARTER"
-  },
-  {
-    name: "DIVINE",
-    price: "55.000",
-    subtitle: "Lebih banyak ruang untuk petualangan.",
-    kit: "/kit divine",
-    homes: "10",
-    features: ["Kit Divine eksklusif", "10 slot /sethome", "Rank berlaku permanen"],
-    style: "divine",
-    label: "POPULAR"
-  },
-  {
-    name: "ULTIMATE",
-    price: "72.000",
-    subtitle: "Keuntungan ekstra untuk pemain serius.",
-    kit: "/kit ultimate",
-    homes: "15",
-    features: ["Kit Ultimate eksklusif", "15 slot /sethome", "10 Legend Keys", "10 King Keys", "Rank berlaku permanen"],
-    style: "ultimate",
-    label: "BEST VALUE"
-  },
-  {
-    name: "HEROIC",
-    price: "150.000",
-    subtitle: "Tunjukkan status tertinggi di WESCOOT.",
-    kit: "/kit heroic",
-    homes: "20",
-    features: ["Kit Heroic eksklusif", "20 slot /sethome", "10 Legend Keys", "10 King Keys", "Rank berlaku permanen"],
-    style: "heroic",
-    label: "ELITE"
-  }
-];
+// VIP
+homes: "3",
+commands: [
+  "/disposal",
+  "/recipe",
+  "/hat",
+  "/ec",
+  "/pv 1–2",
+  "/sethome (3 slot)"
+],
+features: [
+  "Kit VIP eksklusif",
+  "3 slot /sethome",
+  "Rank berlaku permanen"
+],
+
+// DIVINE
+homes: "3",
+commands: [
+  "/disposal",
+  "/recipe",
+  "/workbench",
+  "/ec",
+  "/pv 1–5",
+  "/sethome (3 slot)"
+],
+features: [
+  "Kit Divine eksklusif",
+  "3 slot /sethome",
+  "Rank berlaku permanen"
+],
+
+// ULTIMATE
+homes: "5",
+commands: [
+  "/nick",
+  "/hat",
+  "/recipe",
+  "/workbench",
+  "/back",
+  "/repair (repairall)",
+  "/feed",
+  "/ec",
+  "/sethome (5 slot)"
+],
+features: [
+  "Kit Ultimate eksklusif",
+  "5 slot /sethome",
+  "10 Legend Keys",
+  "10 King Keys",
+  "Rank berlaku permanen"
+],
+
+// HEROIC
+homes: "5",
+commands: [
+  "/nick",
+  "/hat",
+  "/workbench",
+  "/recipe",
+  "/condense",
+  "/feed",
+  "/repair (repairall)",
+  "/anvil",
+  "/back",
+  "/ec",
+  "/pv 1–5",
+  "/sethome (5 slot)"
+],
+features: [
+  "Kit Heroic eksklusif",
+  "5 slot /sethome",
+  "10 Legend Keys",
+  "10 King Keys",
+  "Rank berlaku permanen"
+],
 
 function BrandMark() {
   return (
@@ -281,18 +315,35 @@ useEffect(() => {
                 <div className="feature-title">YANG KAMU DAPATKAN</div>
 
                 <ul className="feature-list">
-                  {rank.features.map((feature) => (
-                    <li key={feature}>
-                      <span className="check">✓</span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+                  
+{rank.features.map((feature) => (
+  <li key={feature}>
+    <span className="check">✓</span>
+    {feature}
+  </li>
+))}
+</ul>
 
-                <div className="command-chip">
-                  <span>COMMAND KIT</span>
-                  <code>{rank.kit}</code>
-                </div>
+<div className="rank-commands">
+  <div className="rank-commands-heading">
+    <span className="command-icon">⚔</span>
+    <span>COMMANDS & PRIVILEGES</span>
+  </div>
+
+  <div className="rank-command-list">
+    {rank.commands.map((command) => (
+      <div className="rank-command-item" key={command}>
+        <span className="command-arrow">›</span>
+        <code>{command}</code>
+      </div>
+    ))}
+  </div>
+</div>
+
+<div className="command-chip">
+  <span>COMMAND KIT</span>
+  <code>{rank.kit}</code>
+</div>
 
                 <button
                   className="rank-button"
