@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 declare global {
   interface Window {
     snap?: {
@@ -82,6 +82,15 @@ function BrandMark() {
 }
 
 export default function Home() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+useEffect(() => {
+  const slider = setInterval(() => {
+    setActiveSlide((current) => (current + 1) % 2);
+  }, 5000);
+
+  return () => clearInterval(slider);
+}, []);
   const [selectedRank, setSelectedRank] = useState<(typeof ranks)[number] | null>(null);
   const [edition, setEdition] = useState<"Java" | "Bedrock">("Java");
   const [username, setUsername] = useState("");
@@ -172,9 +181,78 @@ export default function Home() {
     <span>✦</span>
     <span>JAVA • BEDROCK</span>
   </div>
+
 </section>
 
-      <section className="rank-section" id="ranks">
+<section className="promo-slider-section">
+  <div className="container">
+    <div className="promo-slider">
+
+      <div
+        className="promo-slider-track"
+        style={{
+          transform: `translateX(-${activeSlide * 100}%)`,
+        }}
+      >
+        <div className="promo-slide">
+          <img
+            src="/banners/faction-events.png"
+            alt="WESCOOT Network - Drop Party, Arena KoTH, AFK Coins"
+          />
+        </div>
+
+        <div className="promo-slide">
+          <img
+            src="/banners/rank-promotion.png"
+            alt="WESCOOT Store - Promosi Rank VIP Divine Ultimate Heroic"
+          />
+        </div>
+      </div>
+
+      <button
+        type="button"
+        className="promo-arrow promo-prev"
+        aria-label="Banner sebelumnya"
+        onClick={() =>
+          setActiveSlide((current) => (current + 1) % 2)
+        }
+      >
+        &#10094;
+      </button>
+
+      <button
+        type="button"
+        className="promo-arrow promo-next"
+        aria-label="Banner berikutnya"
+        onClick={() =>
+          setActiveSlide((current) => (current + 1) % 2)
+        }
+      >
+        &#10095;
+      </button>
+
+      <div className="promo-dots">
+        {[0, 1].map((index) => (
+          <button
+            key={index}
+            type="button"
+            aria-label={`Buka slide ${index + 1}`}
+            aria-current={activeSlide === index ? "true" : undefined}
+            className={
+              activeSlide === index
+                ? "promo-dot active"
+                : "promo-dot"
+            }
+            onClick={() => setActiveSlide(index)}
+          />
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section className="rank-section" id="ranks">
         <div className="container">
           <div className="section-heading">
             <div><div className="eyebrow"><span className="eyebrow-line"/> CHOOSE YOUR POWER</div><h2>FIND YOUR <span>RANK.</span></h2></div>
