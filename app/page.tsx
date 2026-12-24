@@ -185,7 +185,9 @@ useEffect(() => {
             <a href="/cek-pesanan">Cek Pesanan</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <a className="nav-cta" href="#ranks">Lihat Rank <ArrowUpRight size={16}/></a>
+          <a className="nav-cta nav-login" href="/login">
+            Login <ArrowUpRight size={16}/>
+          </a>
           <button className="mobile-menu" aria-label="Menu"><Menu size={22}/></button>
         </div>
       </header>
