@@ -22,82 +22,109 @@ import {
   ShieldCheck, Sparkles, Sword, Zap, X
 } from "lucide-react";
 
-// VIP
-homes: "3",
-commands: [
-  "/disposal",
-  "/recipe",
-  "/hat",
-  "/ec",
-  "/pv 1–2",
-  "/sethome (3 slot)"
-],
-features: [
-  "Kit VIP eksklusif",
-  "3 slot /sethome",
-  "Rank berlaku permanen"
-],
-
-// DIVINE
-homes: "3",
-commands: [
-  "/disposal",
-  "/recipe",
-  "/workbench",
-  "/ec",
-  "/pv 1–5",
-  "/sethome (3 slot)"
-],
-features: [
-  "Kit Divine eksklusif",
-  "3 slot /sethome",
-  "Rank berlaku permanen"
-],
-
-// ULTIMATE
-homes: "5",
-commands: [
-  "/nick",
-  "/hat",
-  "/recipe",
-  "/workbench",
-  "/back",
-  "/repair (repairall)",
-  "/feed",
-  "/ec",
-  "/sethome (5 slot)"
-],
-features: [
-  "Kit Ultimate eksklusif",
-  "5 slot /sethome",
-  "10 Legend Keys",
-  "10 King Keys",
-  "Rank berlaku permanen"
-],
-
-// HEROIC
-homes: "5",
-commands: [
-  "/nick",
-  "/hat",
-  "/workbench",
-  "/recipe",
-  "/condense",
-  "/feed",
-  "/repair (repairall)",
-  "/anvil",
-  "/back",
-  "/ec",
-  "/pv 1–5",
-  "/sethome (5 slot)"
-],
-features: [
-  "Kit Heroic eksklusif",
-  "5 slot /sethome",
-  "10 Legend Keys",
-  "10 King Keys",
-  "Rank berlaku permanen"
-],
+const ranks = [
+  {
+    name: "VIP",
+    price: "30.000",
+    subtitle: "Langkah awal jadi pemain istimewa.",
+    kit: "/kit vip",
+    homes: "3",
+    commands: [
+      "/disposal",
+      "/recipe",
+      "/hat",
+      "/ec",
+      "/pv 1–2",
+      "/sethome (3 slot)"
+    ],
+    features: [
+      "Kit VIP eksklusif",
+      "3 slot /sethome",
+      "Rank berlaku permanen"
+    ],
+    style: "vip",
+    label: "STARTER"
+  },
+  {
+    name: "DIVINE",
+    price: "55.000",
+    subtitle: "Lebih banyak ruang untuk petualangan.",
+    kit: "/kit divine",
+    homes: "3",
+    commands: [
+      "/disposal",
+      "/recipe",
+      "/workbench",
+      "/ec",
+      "/pv 1–5",
+      "/sethome (3 slot)"
+    ],
+    features: [
+      "Kit Divine eksklusif",
+      "3 slot /sethome",
+      "Rank berlaku permanen"
+    ],
+    style: "divine",
+    label: "POPULAR"
+  },
+  {
+    name: "ULTIMATE",
+    price: "72.000",
+    subtitle: "Keuntungan ekstra untuk pemain serius.",
+    kit: "/kit ultimate",
+    homes: "5",
+    commands: [
+      "/nick",
+      "/hat",
+      "/recipe",
+      "/workbench",
+      "/back",
+      "/repair (repairall)",
+      "/feed",
+      "/ec",
+      "/sethome (5 slot)"
+    ],
+    features: [
+      "Kit Ultimate eksklusif",
+      "5 slot /sethome",
+      "10 Legend Keys",
+      "10 King Keys",
+      "Rank berlaku permanen"
+    ],
+    style: "ultimate",
+    label: "BEST VALUE"
+  },
+  {
+    name: "HEROIC",
+    price: "150.000",
+    subtitle: "Tunjukkan status tertinggi di WESCOOT.",
+    kit: "/kit heroic",
+    homes: "5",
+    commands: [
+      "/nick",
+      "/hat",
+      "/workbench",
+      "/recipe",
+      "/condense",
+      "/feed",
+      "/repair (repairall)",
+      "/anvil",
+      "/back",
+      "/ec",
+      "/pv 1–5",
+      "/sethome (5 slot)"
+    ],
+    features: [
+      "Kit Heroic eksklusif",
+      "5 slot /sethome",
+      "10 Legend Keys",
+      "10 King Keys",
+      "Rank berlaku permanen"
+    ],
+    style: "heroic",
+    label: "ELITE"
+  }
+];
 
 function BrandMark() {
   return (
